@@ -1,0 +1,33 @@
+package com.spring_system.first_springSystem.controller;
+
+import com.spring_system.first_springSystem.model.Fornecedor;
+import com.spring_system.first_springSystem.repository.FornecedorRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/fornecedores")
+public class FornecedorController {
+
+    private final FornecedorRepository fornecedorRepository;
+
+    public FornecedorController(FornecedorRepository fornecedorRepository){
+        this.fornecedorRepository = fornecedorRepository;
+    }
+
+    @GetMapping
+    public ResponseEntity <?> listar () {
+        List<Fornecedor> fornecedores = fornecedorRepository.findAll();
+        if (fornecedores.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Nenhum fornecedor encontrado"));
+        }
+        return ResponseEntity.ok(fornecedores);
+    }
+
+}

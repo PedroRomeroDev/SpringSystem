@@ -1,0 +1,33 @@
+package com.spring_system.first_springSystem.controller;
+
+import com.spring_system.first_springSystem.model.Cliente;
+import com.spring_system.first_springSystem.repository.ClienteRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/clientes")
+public class ClienteController {
+
+    private final ClienteRepository clienteRepository;
+
+    public ClienteController (ClienteRepository clienteRepository) {
+        this.clienteRepository = clienteRepository;
+    }
+
+    @GetMapping
+    public ResponseEntity <?> listar () {
+        List <Cliente> clientes = clienteRepository.findAll();
+        if (clientes.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem","Nenhum cliente encontrado"));
+        }
+        return ResponseEntity.ok(clientes);
+    }
+
+}
