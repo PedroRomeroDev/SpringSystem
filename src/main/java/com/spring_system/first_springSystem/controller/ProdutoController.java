@@ -1,12 +1,11 @@
 package com.spring_system.first_springSystem.controller;
 
+import com.spring_system.first_springSystem.model.Fornecedor;
 import com.spring_system.first_springSystem.model.Produto;
 import com.spring_system.first_springSystem.repository.ProdutoRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -28,5 +27,10 @@ public class ProdutoController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Nenhum produto encontrado"));
         }
         return ResponseEntity.ok(produtos);
+    }
+
+    @PostMapping
+    public ResponseEntity <?> criar (@RequestBody Produto produto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(produtoRepository.save(produto));
     }
 }

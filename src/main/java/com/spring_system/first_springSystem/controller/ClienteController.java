@@ -4,9 +4,7 @@ import com.spring_system.first_springSystem.model.Cliente;
 import com.spring_system.first_springSystem.repository.ClienteRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -30,4 +28,8 @@ public class ClienteController {
         return ResponseEntity.ok(clientes);
     }
 
+    @PostMapping
+    public ResponseEntity <?> criar (@RequestBody Cliente cliente) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(clienteRepository.save(cliente));
+    }
 }

@@ -4,9 +4,7 @@ import com.spring_system.first_springSystem.model.Fornecedor;
 import com.spring_system.first_springSystem.repository.FornecedorRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -28,6 +26,11 @@ public class FornecedorController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Nenhum fornecedor encontrado"));
         }
         return ResponseEntity.ok(fornecedores);
+    }
+
+    @PostMapping
+    public ResponseEntity <?> criar (@RequestBody Fornecedor fornecedor) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(fornecedorRepository.save(fornecedor));
     }
 
 }
