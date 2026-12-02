@@ -1,0 +1,52 @@
+# Build
+target/
+build/
+.gradle/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache/
+nbproject/
+
+# Configs locais e segredos
+.env
+application-local.*
+application-dev.*
+*.jks
+*.p12
+*.pem
+*.key
+secrets/
+
+# Logs e temporários
+*.log
+logs/
+*.tmp
+*.swp
+*~
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Spring Initializr
+HELP.md
+
+# Manter o Maven Wrapper versionado
+!.mvn/wrapper/maven-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
