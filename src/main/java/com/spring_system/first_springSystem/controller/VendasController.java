@@ -33,4 +33,17 @@ public class VendasController {
         return ResponseEntity.status(HttpStatus.CREATED).body(vendasRepository.save(venda));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity <?> deletar (@PathVariable Integer id) {
+        if (!vendasRepository.existsById(id)){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Venda não encontrada"));
+        }
+        Venda venda = vendasRepository.findById(id).orElse(null);
+        vendasRepository.deleteById(id);
+        return ResponseEntity.status(HttpStatus.GONE).body(Map.of("mensagem", "Venda excluida com sucesso",
+                "id", id,
+                "cliente", venda.getCdClienteVenda().getNmCliente()
+        ));
+    }
+
 }

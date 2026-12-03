@@ -32,4 +32,16 @@ public class CategoriaController {
     public ResponseEntity <?> criar (@RequestBody Categoria categoria) {
         return ResponseEntity.status(HttpStatus.CREATED).body(categoriaRepository.save(categoria));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity <?> deletar (@PathVariable Integer id) {
+        if (!categoriaRepository.existsById(id)){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Categoria não encontrada"));
+        }
+        Categoria categoria = categoriaRepository.findById(id).orElse(null);
+        categoriaRepository.deleteById(id);
+        return ResponseEntity.status(HttpStatus.GONE).body(Map.of("mensagem", "Categoria excluida com sucesso",
+                "id", id,
+                "categoria", categoria.getNmCategoria()));
+    }
 }

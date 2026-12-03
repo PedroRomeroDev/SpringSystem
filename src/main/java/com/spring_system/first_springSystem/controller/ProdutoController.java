@@ -1,6 +1,5 @@
 package com.spring_system.first_springSystem.controller;
 
-import com.spring_system.first_springSystem.model.Fornecedor;
 import com.spring_system.first_springSystem.model.Produto;
 import com.spring_system.first_springSystem.repository.ProdutoRepository;
 import org.springframework.http.HttpStatus;
@@ -32,5 +31,18 @@ public class ProdutoController {
     @PostMapping
     public ResponseEntity <?> criar (@RequestBody Produto produto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(produtoRepository.save(produto));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity <?> deletar (@PathVariable Integer id) {
+        if (!produtoRepository.existsById(id)){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Produto não encontrado"));
+        }
+        Produto produto = produtoRepository.findById(id).orElse(null);
+        produtoRepository.deleteById(id);
+        return ResponseEntity.status(HttpStatus.GONE).body(Map.of("mensagem", "Produto excluido com sucesso",
+                "id", id,
+                "produto", produto.getNmProduto()
+        ));
     }
 }

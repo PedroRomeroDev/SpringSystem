@@ -33,4 +33,17 @@ public class FornecedorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(fornecedorRepository.save(fornecedor));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity <?> deletar (@PathVariable Integer id) {
+        if (!fornecedorRepository.existsById(id)){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Fornecedor não encontrado"));
+        }
+        Fornecedor fornecedor = fornecedorRepository.findById(id).orElse(null);
+        fornecedorRepository.deleteById(id);
+        return ResponseEntity.status(HttpStatus.GONE).body(Map.of("mensagem", "Fornecedor excluido com sucesso",
+                "id", id,
+                "fornecedor", fornecedor.getNmFornecedor()
+        ));
+    }
+
 }

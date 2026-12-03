@@ -32,4 +32,17 @@ public class ClienteController {
     public ResponseEntity <?> criar (@RequestBody Cliente cliente) {
         return ResponseEntity.status(HttpStatus.CREATED).body(clienteRepository.save(cliente));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity <?> deletar (@PathVariable Integer id) {
+        if (!clienteRepository.existsById(id)){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Cliente não encontrado"));
+        }
+        Cliente cliente = clienteRepository.findById(id).orElse(null);
+        clienteRepository.deleteById(id);
+        return ResponseEntity.status(HttpStatus.GONE).body(Map.of("mensagem", "Cliente excluida com sucesso",
+                "id", id,
+                "cliente", cliente.getNmCliente()
+        ));
+    }
 }
