@@ -45,5 +45,12 @@ public class Produto {
     @Column(name = "dt_cadastro", nullable = false)
     private LocalDate dtCadastro;
 
+    @PrePersist
+    public void prePersist() {
+        if (this.dtCadastro == null) {
+            this.dtCadastro = LocalDate.now();
+        }
+    }
+
 
 }

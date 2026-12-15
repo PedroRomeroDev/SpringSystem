@@ -1,5 +1,6 @@
 package com.spring_system.first_springSystem.controller;
 
+import com.spring_system.first_springSystem.dto.ProdutoRequest;
 import com.spring_system.first_springSystem.model.Produto;
 import com.spring_system.first_springSystem.service.ProdutoService;
 import org.springframework.http.HttpStatus;
@@ -20,7 +21,7 @@ public class ProdutoController {
     public List <Produto> listar () { return service.listar();}
 
     @PostMapping
-    public ResponseEntity <?> criar (@RequestBody Produto produto) {
+    public ResponseEntity <?> criar (@RequestBody ProdutoRequest produto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(produto));
     }
 
