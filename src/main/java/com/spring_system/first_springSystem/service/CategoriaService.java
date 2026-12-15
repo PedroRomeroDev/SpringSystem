@@ -1,5 +1,6 @@
 package com.spring_system.first_springSystem.service;
 
+import com.spring_system.first_springSystem.dto.CategoriaRequest;
 import com.spring_system.first_springSystem.exception.ExisteException;
 import com.spring_system.first_springSystem.exception.NaoEncontradoException;
 import com.spring_system.first_springSystem.model.Categoria;
@@ -23,16 +24,22 @@ public class CategoriaService {
         return categoriaRepository.findAll();
     }
 
-    public Categoria criar (Categoria categoria) {
-        if (categoria.getId() != null && categoriaRepository.existsById(categoria.getId())) {
+    public Categoria criar (CategoriaRequest request) {
+        if (request.id() != null && categoriaRepository.existsById(request.id())) {
             throw new ExisteException("Identificador já utilizado");
         }
+        Categoria categoria = new Categoria();
+        categoria.setId(request.id());
+        categoria.setNmCategoria(request.nmCategoria());
         return categoriaRepository.save(categoria);
     }
 
-    public Categoria atualizar (Categoria dados) {
-        categoriaRepository.findById(dados.getId()).orElseThrow(() -> new NaoEncontradoException("Categoria nao encontrada"));
-        return categoriaRepository.save(dados);
+    public Categoria atualizar (CategoriaRequest dados) {
+        categoriaRepository.findById(dados.id()).orElseThrow(() -> new NaoEncontradoException("Categoria nao encontrada"));
+        Categoria categoria = new Categoria();
+        categoria.setId(dados.id());
+        categoria.setNmCategoria(dados.nmCategoria());
+        return categoriaRepository.save(categoria);
     }
 
     public void deletar (Integer id) {

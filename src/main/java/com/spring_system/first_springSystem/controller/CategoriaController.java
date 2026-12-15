@@ -1,6 +1,7 @@
 package com.spring_system.first_springSystem.controller;
 
 
+import com.spring_system.first_springSystem.dto.CategoriaRequest;
 import com.spring_system.first_springSystem.model.Categoria;
 import com.spring_system.first_springSystem.service.CategoriaService;
 import org.springframework.http.HttpStatus;
@@ -25,12 +26,12 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public ResponseEntity <?> criar (@RequestBody Categoria categoria) {
+    public ResponseEntity <?> criar (@RequestBody CategoriaRequest categoria) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(categoria));
     }
 
     @PutMapping
-    public Categoria atualizar (@RequestBody Categoria categoria ) {
+    public Categoria atualizar (@RequestBody CategoriaRequest categoria ) {
         return service.atualizar(categoria);
     }
 
