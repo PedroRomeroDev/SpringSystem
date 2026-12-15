@@ -33,5 +33,17 @@ public class Venda {
     @Column(name = "nm_forma_pagamento_venda", length = 30)
     private String nmFormaPagamentoVenda;
 
+    @PrePersist
+    public void prePersist() {
+        if (this.hrVenda == null) {
+            this.hrVenda = Instant.now();
+        }
+
+        if (this.dtVenda == null) {
+            this.dtVenda = LocalDate.now();
+        }
+    }
+
+
 
 }
