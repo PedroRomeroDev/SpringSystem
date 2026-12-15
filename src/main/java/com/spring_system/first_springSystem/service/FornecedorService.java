@@ -1,5 +1,6 @@
 package com.spring_system.first_springSystem.service;
 
+import com.spring_system.first_springSystem.dto.FornecedorRequest;
 import com.spring_system.first_springSystem.exception.ExisteException;
 import com.spring_system.first_springSystem.exception.NaoEncontradoException;
 import com.spring_system.first_springSystem.model.Fornecedor;
@@ -21,16 +22,31 @@ public class FornecedorService {
         return fornecedorRepository.findAll();
     }
 
-    public Fornecedor criar (Fornecedor fornecedor) {
-        if (fornecedor.getId() != null && fornecedorRepository.existsById(fornecedor.getId())){
+    public Fornecedor criar (FornecedorRequest request) {
+        if (request.id() != null && fornecedorRepository.existsById(request.id())){
             throw new ExisteException("Identificador já utilizado");
         }
+
+        Fornecedor fornecedor = new Fornecedor();
+        fornecedor.setId(request.id());
+        fornecedor.setNmFornecedor(request.nmFornecedor());
+        fornecedor.setCdCnpjFornecedor(request.cdCnpjFornecedor());
+        fornecedor.setCdTelefoneFornecedor(request.cdTelefoneFornecedor());
+        fornecedor.setDsEnderecoFornecedor(request.dsEnderecoFornecedor());
+
         return fornecedorRepository.save(fornecedor);
     }
 
-    public Fornecedor atualizar (Fornecedor dados) {
-        fornecedorRepository.findById(dados.getId()).orElseThrow(() -> new NaoEncontradoException("Fornecedor nao encontrado"));
-        return fornecedorRepository.save(dados);
+    public Fornecedor atualizar (FornecedorRequest dados) {
+        fornecedorRepository.findById(dados.id()).orElseThrow(() -> new NaoEncontradoException("Fornecedor nao encontrado"));
+        Fornecedor fornecedor = new Fornecedor();
+
+        fornecedor.setId(dados.id());
+        fornecedor.setNmFornecedor(dados.nmFornecedor());
+        fornecedor.setCdCnpjFornecedor(dados.cdCnpjFornecedor());
+        fornecedor.setCdTelefoneFornecedor(dados.cdTelefoneFornecedor());
+        fornecedor.setDsEnderecoFornecedor(dados.dsEnderecoFornecedor());
+        return fornecedorRepository.save(fornecedor);
     }
 
     public void deletar (Integer id) {
