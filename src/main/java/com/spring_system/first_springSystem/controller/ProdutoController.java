@@ -26,7 +26,7 @@ public class ProdutoController {
     }
 
     @PutMapping
-    public Produto atualizar (@RequestBody Produto produto) { return service.atualizar(produto);}
+    public Produto atualizar (@RequestBody ProdutoRequest produto) { return service.atualizar(produto);}
 
     @DeleteMapping("/{id}")
     public ResponseEntity <?> deletar (@PathVariable Integer id) {

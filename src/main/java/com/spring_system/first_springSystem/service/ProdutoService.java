@@ -47,9 +47,19 @@ public class ProdutoService {
         return produtoRepository.save(produto);
     }
 
-    public Produto atualizar (Produto dados) {
-        produtoRepository.findById(dados.getId()).orElseThrow(() -> new NaoEncontradoException("Produto nao encontrado"));
-        return produtoRepository.save(dados);
+    public Produto atualizar (ProdutoRequest dados) {
+        produtoRepository.findById(dados.id()).orElseThrow(() -> new NaoEncontradoException("Produto nao encontrado"));
+        Fornecedor fornecedor = fornecedorRepository.findById(dados.cdFornecedorProduto()).orElseThrow(() -> new NaoEncontradoException("Fornecedor nao encontrado"));
+        Categoria categoria = categoriaRepository.findById(dados.cdCategoriaProduto()).orElseThrow(() -> new NaoEncontradoException("Categoria nao encontrada"));
+        Produto produto = new Produto ();
+        produto.setId(dados.id());
+        produto.setCdFornecedorProduto(fornecedor);
+        produto.setCdCategoriaProduto(categoria);
+        produto.setNmProduto(dados.nmProduto());
+        produto.setNmMarcaProduto(dados.nmMarcaProduto());
+        produto.setVlProduto(dados.vlProduto());
+        produto.setQtEstoqueProduto(dados.qtEstoqueProduto());
+        return produtoRepository.save(produto);
     }
 
     public void deletar (Integer id) {
