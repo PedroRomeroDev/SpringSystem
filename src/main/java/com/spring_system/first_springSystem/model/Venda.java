@@ -26,7 +26,7 @@ public class Venda {
     @Column(name = "dt_venda", nullable = false)
     private LocalDate dtVenda;
 
-    @ColumnDefault("CURRENT_TIMESTAMP")
+    @ColumnDefault("CURRENT_TIMESTAMP(6)")
     @Column(name = "hr_venda", nullable = false)
     private Instant hrVenda;
 
