@@ -1,5 +1,6 @@
 package com.spring_system.first_springSystem.controller;
 
+import com.spring_system.first_springSystem.dto.ClienteRequest;
 import com.spring_system.first_springSystem.model.Cliente;
 import com.spring_system.first_springSystem.repository.ClienteRepository;
 import com.spring_system.first_springSystem.service.ClienteService;
@@ -26,12 +27,12 @@ public class ClienteController {
     }
 
     @PostMapping
-    public ResponseEntity <?> criar (@RequestBody Cliente cliente) {
+    public ResponseEntity <?> criar (@RequestBody ClienteRequest cliente) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(cliente));
     }
 
     @PutMapping
-    public Cliente atualizar (@RequestBody Cliente cliente) {
+    public Cliente atualizar (@RequestBody ClienteRequest cliente) {
         return service.atualizar(cliente);
     }
 
