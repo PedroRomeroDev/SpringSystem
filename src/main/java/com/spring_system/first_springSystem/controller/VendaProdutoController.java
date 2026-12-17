@@ -1,12 +1,14 @@
 package com.spring_system.first_springSystem.controller;
 
+import com.spring_system.first_springSystem.dto.VendaProdutoRequest;
+import com.spring_system.first_springSystem.dto.VendaRequest;
+import com.spring_system.first_springSystem.model.Venda;
 import com.spring_system.first_springSystem.model.VendaProduto;
 import com.spring_system.first_springSystem.repository.VendaProdutoRepository;
+import com.spring_system.first_springSystem.service.VendaProdutoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -14,18 +16,28 @@ import java.util.Map;
 @RestController
 @RequestMapping("/vendaProduto")
 public class VendaProdutoController {
-    private final VendaProdutoRepository vendaProdutoRepository;
+    private final VendaProdutoService service;
 
-    public VendaProdutoController(VendaProdutoRepository vendaProdutoRepository) {
-        this.vendaProdutoRepository = vendaProdutoRepository;
+    public VendaProdutoController(VendaProdutoService service) {
+        this.service = service;
     }
 
     @GetMapping
-    public ResponseEntity <?> listar () {
-        List<VendaProduto> vendasProdutos = vendaProdutoRepository.findAll();
-        if(vendasProdutos.isEmpty()){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("mensagem", "Nenhuma venda produto encontrada"));
-        }
-        return ResponseEntity.ok(vendasProdutos);
+    public List <VendaProduto> listar () {
+        return service.listar();
     }
+
+    @PostMapping
+    public ResponseEntity <?> criar (@RequestBody VendaProdutoRequest vendaProduto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(vendaProduto));
+    }
+
+    @PutMapping
+    public VendaProduto atualizar (@RequestBody VendaProdutoRequest vendaProduto) { return service.atualizar(vendaProduto);}
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity <?> deletar (@PathVariable Integer id) {
+        return ResponseEntity.noContent().build();
+    }
+
 }
